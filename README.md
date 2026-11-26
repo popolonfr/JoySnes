@@ -58,5 +58,92 @@ The adapter is compatible with the [**8BitDo Retro Receiver**](https://shop.8bit
 
 ---
 
+## Manufacturing details
+
+### Required Materials
+* **To build this adapter, you will need the following components**
+  * A **Sega MegaDrive** (**Genesis**) controller cable or extension cable, with its male connector cut off.
+  * A Super Famicom controller extension cable.
+  * A **PIC16F630** microcontroller (or a compatible model).
+  * A programmer, such as a **PICkit 3**.
+  * An ABS enclosure, either a 40 × 20 × 11 mm model or an **LK-USB02** enclosure (available on **AliExpress**).
+  * Two plastic cable ties.
+Optionally, you can also use a small 2.54 mm pitch prototyping board with solder pads.
+
+## Assembly Instructions
+Start by cutting off the male connector of the **Super Famicom** extension cable, leaving approximately 80 mm of cable. Set aside the female end of this extension cable, as it can be reused later to build an adapter for reprogramming the microcontroller directly using the **PICkit** programmer.
+
+Once the **Sega** and **Super Famicom** cables have been soldered to the **PIC** microcontroller, place the assembly inside the ABS enclosure. Using a small prototyping board is strongly recommended, as soldering wires directly to the microcontroller pins is not advisable.
+
+You will need to enlarge one of the openings in the enclosure if you want to retain the original strain relief at the end of the Sega cable. Its diameter may also need to be reduced slightly to ensure that the assembly fits properly inside the enclosure without preventing it from closing.
+
+Use the two cable ties inside the enclosure to secure the cables and prevent mechanical stress from being transferred to the solder joints and internal connections.
+Next, apply a small amount of hot glue around the entry point of the **Super Famicom** cable to hold it in place and provide a neat finish.
+
+Finally, you can optionally apply a small amount of clear glue along the edges of the enclosure before closing it, to keep both halves securely joined together.
+
+## Programming the Microcontroller
+To program the **PIC16F630**, you will need a compatible programmer, such as the **PICkit 3**. You can also use an adapter equipped with a **ZIF** (Zero Insertion Force) socket, which is often supplied with some programmers. This is preferable to using a solderless breadboard and jumper wires, as it makes inserting and removing the microcontroller much easier.
+
+Simply connect the corresponding programmer pins to the **PIC16F630** pins, following the pinout described below.
+
+The supplied source code was assembled using **MPLAB X IDE** version **5.30**. Download and install this version if you want to compile the program yourself.
+
+If you use the supplied **.hex** file directly, you can program the microcontroller using **MPLAB IPE** without opening the project or compiling the source code. However, if you want to modify or recompile the program, you will need to open the project in **MPLAB X IDE**, assemble the source code, and then program the chip.
+
+## Important: Preserving the Calibration Value
+Before programming the microcontroller, it is strongly recommended that you read its contents and write down the value stored at the last memory address (**0x3FF**). On the **PIC16F630**, this is the internal oscillator calibration value, which may be erased during a programming operation.
+
+Please note that the address of this value and the restoration procedure may vary depending on the microcontroller model. If you use a different chip, consult its datasheet to identify the exact memory location of the calibration value.
+
+If this value is lost, it can be manually restored in the source code at the designated location near the end of the source file (currently commented out). You will then need to recompile the program using **MPLAB X IDE** and reprogram the microcontroller.
+
+If the calibration value was not backed up and has been lost, replacing the microcontroller will generally be the simplest solution.
+
+## Connecting the PICkit 3 Programmer
+The **PIC16F630** is programmed using the ICSP (In-Circuit Serial Programming) interface. To do this, connect the six pins of the **PICkit 3** programmer connector to the corresponding microcontroller pins, as shown in the following table:
+
+| PICkit 3 Pin |       Signal      | PIC16F630 Pin  |
+| ------------ | ----------------- | -------------- |
+| 1            | MCLR / VPP        | 4 – RA3 / MCLR |
+| 2            | VDD Target (+5 V) | 1 – VDD        |
+| 3            | VSS Ground (GND)  | 14 – VSS       |
+| 4            | PGD (ICSPDAT)     | 13 – RA0       |
+| 5            |	PGC (ICSPCLK)     | 12 – RA1       |
+| 6            | PGM (LVP)         | Not connected  |
+
+Warning: Make sure to follow the pinout carefully and avoid reversing any connections. Pin 6 (PGM/LVP) of the **PICkit 3** is not used in this setup.
+
+## Building an ICSP Programming Adapter
+It is possible to build a small adapter that allows the **PICkit 3** programmer to be connected directly to the microcontroller, without having to open the main adapter enclosure.
+
+* **You will need the following components**
+  * The female end of the Super Famicom controller extension cable, which was set aside during the previous assembly step.
+  * A 1 × 6 male pin header.
+  * A small ABS enclosure similar to the one used for the main adapter (40 × 20 × 11 mm).
+  
+Start by soldering the six wires of the female Super Famicom connector to the six pins of the pin header, following the wiring corresponding to the **PICkit 3** ICSP connections.
+
+One end of the enclosure must be slightly notched to allow the pin header to pass through. The pin header should be mounted flat, with its pins accessible from the outside of the enclosure so that they can be connected to the **PICkit 3** programmer.
+
+Once the wiring is complete and has been checked, position the assembly inside the enclosure and secure it using hot glue. Make sure that the male connector remains properly aligned and easily accessible.
+
+You will now have a small intermediate adapter that plugs into the male Super Famicom connector of the main adapter. Simply connect the six pin header contacts to the **PICkit 3** ICSP connector to program or reprogram the microcontroller without opening the enclosure.
+
+## Programming Adapter Pinout
+The wires from the female Super Famicom connector must be soldered to the 1 × 6 pin header according to the following table:
+
+| PICkit 3 Pin |       Signal      | Female SFC Connector Pin |
+| ------------ | ----------------- | ------------------------ |
+| 1            | MCLR / VPP        | 4 – Serial Data          |
+| 2            | VDD Target (+5 V) | 1 – +5 V                 |
+| 3            | VSS Ground (GND)  | 7 – GND                  |
+| 4            | PGD (ICSPDAT)     | 2 – Clock                |
+| 5            |	PGC (ICSPCLK)     | 3 – Latch                |
+| 6            | PGM (LVP)         | Not connected            |
+
+## Connector Orientation
+To make the connector orientation easier to identify, it is recommended to mark pin 1 of the pin header with a small white paint dot on the enclosure, right next to it. This marker will make it easy to identify the correct connector orientation when connecting it to the PICkit 3 programmer.
+
 &copy; 2017 popolon-fr
 
