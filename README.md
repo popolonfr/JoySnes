@@ -82,6 +82,10 @@ Next, apply a small amount of hot glue around the entry point of the **Super Fam
 
 Finally, you can optionally apply a small amount of clear glue along the edges of the enclosure before closing it, to keep both halves securely joined together.
 
+<p align="center">
+<img src="Pictures/Jsn Chip.png" width="400px"/>
+</p>
+
 ## Programming the Microcontroller
 To program the **PIC16F630**, you will need a compatible programmer, such as the **PICkit 3**. You can also use an adapter equipped with a **ZIF** (Zero Insertion Force) socket, which is often supplied with some programmers. This is preferable to using a solderless breadboard and jumper wires, as it makes inserting and removing the microcontroller much easier.
 
@@ -143,7 +147,7 @@ The wires from the female Super Famicom connector must be soldered to the 1 × 6
 | 6            | PGM (LVP)         | Not connected            |
 
 ## Connector Orientation
-To make the connector orientation easier to identify, it is recommended to mark pin 1 of the pin header with a small white paint dot on the enclosure, right next to it. This marker will make it easy to identify the correct connector orientation when connecting it to the PICkit 3 programmer.
+To make the connector orientation easier to identify, it is recommended to mark pin 1 of the pin header with a small white paint dot on the enclosure, right next to it. This marker will make it easy to identify the correct connector orientation when connecting it to the **PICkit 3** programmer.
 
 &copy; 2017 popolon-fr
 
