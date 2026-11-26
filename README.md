@@ -95,7 +95,7 @@ The supplied source code was assembled using **MPLAB X IDE** version **5.30**. D
 
 If you use the supplied **.hex** file directly, you can program the microcontroller using **MPLAB IPE** without opening the project or compiling the source code. However, if you want to modify or recompile the program, you will need to open the project in **MPLAB X IDE**, assemble the source code, and then program the chip.
 
-## Important: Preserving the Calibration Value
+### Important: Preserving the Calibration Value
 Before programming the microcontroller, it is strongly recommended that you read its contents and write down the value stored at the last memory address (**0x3FF**). On the **PIC16F630**, this is the internal oscillator calibration value, which may be erased during a programming operation.
 
 Please note that the address of this value and the restoration procedure may vary depending on the microcontroller model. If you use a different chip, consult its datasheet to identify the exact memory location of the calibration value.
@@ -104,7 +104,7 @@ If this value is lost, it can be manually restored in the source code at the des
 
 If the calibration value was not backed up and has been lost, replacing the microcontroller will generally be the simplest solution.
 
-## Connecting the PICkit 3 Programmer
+### Connecting the PICkit 3 Programmer
 The **PIC16F630** is programmed using the ICSP (In-Circuit Serial Programming) interface. To do this, connect the six pins of the **PICkit 3** programmer connector to the corresponding microcontroller pins, as shown in the following table:
 
 | PICkit 3 Pin |       Signal      | PIC16F630 Pin  |
@@ -134,7 +134,7 @@ Once the wiring is complete and has been checked, position the assembly inside t
 
 You will now have a small intermediate adapter that plugs into the male Super Famicom connector of the main adapter. Simply connect the six pin header contacts to the **PICkit 3** ICSP connector to program or reprogram the microcontroller without opening the enclosure.
 
-## Programming Adapter Pinout
+### Programming Adapter Pinout
 The wires from the female Super Famicom connector must be soldered to the 1 × 6 pin header according to the following table:
 
 | PICkit 3 Pin |       Signal      | Female SFC Connector Pin |
@@ -146,7 +146,7 @@ The wires from the female Super Famicom connector must be soldered to the 1 × 6
 | 5            |	PGC (ICSPCLK)     | 3 – Latch                |
 | 6            | PGM (LVP)         | Not connected            |
 
-## Connector Orientation
+### Connector Orientation
 To make the connector orientation easier to identify, it is recommended to mark pin 1 of the pin header with a small white paint dot on the enclosure, right next to it. This marker will make it easy to identify the correct connector orientation when connecting it to the **PICkit 3** programmer.
 
 &copy; 2017 popolon-fr
