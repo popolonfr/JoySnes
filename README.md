@@ -70,7 +70,7 @@ The adapter is compatible with the [**8BitDo Retro Receiver**](https://shop.8bit
   * Two plastic cable ties.
 Optionally, you can also use a small 2.54 mm pitch prototyping board with solder pads.
 
-## Assembly Instructions
+### Assembly Instructions
 Start by cutting off the male connector of the **Super Famicom** extension cable, leaving approximately 80 mm of cable. Set aside the female end of this extension cable, as it can be reused later to build an adapter for reprogramming the microcontroller directly using the **PICkit** programmer.
 
 Once the **Sega** and **Super Famicom** cables have been soldered to the **PIC** microcontroller, place the assembly inside the ABS enclosure. Using a small prototyping board is strongly recommended, as soldering wires directly to the microcontroller pins is not advisable.
