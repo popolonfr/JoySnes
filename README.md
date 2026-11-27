@@ -121,6 +121,10 @@ Warning: Make sure to follow the pinout carefully and avoid reversing any connec
 ### Building an ICSP Programming Adapter
 It is possible to build a small adapter that allows the **PICkit 3** programmer to be connected directly to the microcontroller, without having to open the main adapter enclosure.
 
+<p align="center">
+<img src="Pictures/Pickit Adapter.jpg" width="400px"/>
+</p>
+
 * **You will need the following components**
   * The female end of the Super Famicom controller extension cable, which was set aside during the previous assembly step.
   * A 1 × 6 male pin header.
